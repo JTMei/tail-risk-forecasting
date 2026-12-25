@@ -1,0 +1,122 @@
+{
+  "sources": {
+    "sp500": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=SP500&cosd=2016-12-30&coed=2025-12-31",
+      "sha256": "09b8fdcbcf8655e1a46f0e7b68b25ac68783611b27635b536888a0bebbebe1fe"
+    },
+    "nasdaq": {
+      "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=NASDAQCOM&cosd=2016-12-30&coed=2025-12-31",
+      "sha256": "3c99e44f1ef1395751e0f2fc3a5c93b0b323e079347a70c4eee349d9e060dfe5"
+    }
+  },
+  "removed_unmatched_dates": [
+    "2019-04-19"
+  ],
+  "methods": [
+    "linear",
+    "neighbors",
+    "spline",
+    "kernel",
+    "boosting",
+    "forest",
+    "neural"
+  ],
+  "exploratory_rules": [
+    "local_5",
+    "ratio"
+  ],
+  "primary": "median across seven forecasts, separately for each feature set",
+  "rules": [
+    [
+      75,
+      5
+    ],
+    [
+      65,
+      5
+    ],
+    [
+      85,
+      5
+    ],
+    [
+      75,
+      3
+    ],
+    [
+      75,
+      10
+    ]
+  ],
+  "alpha": 0.05,
+  "bootstrap_samples": 2000,
+  "block": 20,
+  "seed": 1729,
+  "config": {
+    "alpha": 0.05,
+    "garch_window": 500,
+    "garch_refit": 20,
+    "feature_window": 63,
+    "calibration_window": 252,
+    "max_iter": 60,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 60,
+    "learning_rate": 0.05,
+    "l2_regularization": 5.0,
+    "seed": 1729
+  },
+  "nonlinear": {
+    "neighbors": 200,
+    "knots": 4,
+    "rank": 48,
+    "ridge": 0.02,
+    "smoothing": 0.025,
+    "seed": 1729
+  },
+  "learners": {
+    "linear_penalty": 0.01,
+    "forest_trees": 80,
+    "forest_min_leaf": 50,
+    "forest_max_depth": 6,
+    "forest_max_features": 0.7,
+    "neural_widths": [
+      32,
+      16
+    ],
+    "neural_epochs": 150,
+    "neural_learning_rate": 0.003,
+    "neural_l2": 0.001
+  },
+  "assets": {
+    "sp500": {
+      "train_start": "2019-04-01",
+      "train_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2025-12-31",
+      "train_rows": 947,
+      "test_rows": 752,
+      "train_2020": 253,
+      "cutoffs": {
+        "75": 1.438269999641522,
+        "65": 1.2598134042095444,
+        "85": 1.7261064986237966
+      },
+      "train_sha256": "b1374406624840b5a5c6d68fd08025cf862a1d730051a83687e518561d4fba33"
+    },
+    "nasdaq": {
+      "train_start": "2019-04-01",
+      "train_end": "2022-12-30",
+      "test_start": "2023-01-03",
+      "test_end": "2025-12-31",
+      "train_rows": 947,
+      "test_rows": 752,
+      "train_2020": 253,
+      "cutoffs": {
+        "75": 1.858773498838417,
+        "65": 1.6457221342010255,
+        "85": 2.086741351434237
+      },
+      "train_sha256": "8039bcd84daff844acce9b0d1f1626a25c53df89ef6862e3c8c88639f63b2c5b"
+    }
+  }
+}
